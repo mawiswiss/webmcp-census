@@ -3,7 +3,7 @@ import { scrubText, stripQuery } from "./scrub.mjs";
 const scrubFindings = (findings) =>
   findings?.map(({ help, ...f }) => ({
     ...f,
-    ...(f.message !== undefined ? { message: scrubText(f.message).slice(0, 500) } : {}),
+    ...(f.message !== undefined ? { message: scrubText(f.ruleId === "result-opens-dialog" ? f.message.replace(/(browser dialogs?):.*$/s, "$1.") : f.message).slice(0, 500) } : {}),
     ...(help !== undefined && !help.startsWith("Input was") ? { help: scrubText(help) } : {}),
   }));
 
@@ -23,10 +23,11 @@ export function stripPage(page) {
     out.smoke = {
       ...page.smoke,
       findings: scrubFindings(page.smoke.findings),
-      runs: page.smoke.runs.map(({ result, args, ...run }) => ({
+      runs: page.smoke.runs.map(({ result, args, outputSchema, ...run }) => ({
         ...run,
         ...(run.error !== undefined ? { error: scrubText(run.error) } : {}),
         ...(run.navigatedTo !== undefined ? { navigatedTo: stripQuery(run.navigatedTo) } : {}),
+        ...(run.dialogs ? { dialogs: run.dialogs.map(({ type }) => ({ type })) } : {}),
         ...(run.writes ? { writes: run.writes.map((w) => ({ ...w, url: stripQuery(w.url) })) } : {}),
       })),
       ...(page.smoke.aborted !== undefined ? { aborted: scrubText(page.smoke.aborted) } : {}),

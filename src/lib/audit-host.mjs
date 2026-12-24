@@ -10,6 +10,7 @@ import { stripPage } from "./strip.mjs";
 
 const versionOf = (pkg) => JSON.parse(readFileSync(new URL(`../../node_modules/${pkg}/package.json`, import.meta.url), "utf8")).version;
 const AUDIT_VERSION = versionOf("@swissspidy/webmcp-audit");
+const PLAYWRIGHT_VERSION = versionOf("@playwright/test");
 const ENGINE_VERSION = versionOf("@swissspidy/playwright-webmcp");
 const BLOCK_TITLE = /just a moment|attention required|access denied|captcha|verify you are human|forbidden/i;
 
@@ -40,7 +41,7 @@ export async function auditHost({ host, urls, browser, callLimitMs = 20_000, bud
   return {
     host,
     auditedAt: new Date().toISOString(),
-    versions: { chromium: browser.version(), audit: AUDIT_VERSION, engine: ENGINE_VERSION, callLimitMs, budgetMs, loadTimeoutMs },
+    versions: { chromium: browser.version(), audit: AUDIT_VERSION, engine: ENGINE_VERSION, playwright: PLAYWRIGHT_VERSION, node: process.version, callLimitMs, budgetMs, loadTimeoutMs },
     pages,
     probe,
   };
@@ -67,7 +68,7 @@ async function probeIn(context, url) {
   return { status: response?.status() ?? null, title, blocked: (response?.status() ?? 0) >= 400 || BLOCK_TITLE.test(title), ...surface };
 }
 
-// Chromium 156 has no native navigator.modelContext, so a plain object there is a page's own stand-in that no agent reads.
+// Chromium 156 and 161 have no native navigator.modelContext, so a plain object there is a page's own stand-in that no agent reads.
 function legacySurface() {
   const mc = navigator.modelContext;
   if (!mc || Object.prototype.toString.call(mc) !== "[object Object]") return { legacy: false, legacyTools: null };

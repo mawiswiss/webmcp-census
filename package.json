@@ -17,9 +17,9 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "1.64",
-    "@swissspidy/playwright-webmcp": "^0.3.0",
-    "@swissspidy/webmcp-audit": "^0.3.0",
-    "@swissspidy/webmcp-lint": "^0.3.0"
+    "@playwright/test": "1.66",
+    "@swissspidy/playwright-webmcp": "^0.8.1",
+    "@swissspidy/webmcp-audit": "^0.8.1",
+    "@swissspidy/webmcp-lint": "^0.8.1"
   }
 }

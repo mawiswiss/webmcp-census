@@ -12,6 +12,14 @@ test("stripPage drops result and args from every smoke run and keeps the rest", 
   assert.ok("args" in page.smoke.runs[0], "input untouched");
 });
 
+test("stripPage keeps that a dialog opened, not what it said", () => {
+  const finding = { ruleId: "result-opens-dialog", tool: "a", message: 'a (valid-minimal) opened a browser dialog: alert "Hello Jane".' };
+  const run = { tool: "a", ok: true, durationMs: 1, dialogs: [{ type: "alert", message: "Hello Jane" }], outputSchema: { type: "object" } };
+  const out = stripPage({ url: "https://h.example/", status: "ok", smoke: { findings: [finding], counts: {}, runs: [run] } });
+  assert.deepEqual(out.smoke.runs[0], { tool: "a", ok: true, durationMs: 1, dialogs: [{ type: "alert" }] });
+  assert.equal(out.smoke.findings[0].message, "a (valid-minimal) opened a browser dialog.");
+});
+
 test("stripPage leaves a page without smoke alone", () => {
   const page = { url: "https://h.example/", status: "error", error: "timeout" };
   assert.deepEqual(stripPage(page), page);

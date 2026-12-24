@@ -83,7 +83,7 @@ export function lowHangingFruits(rows, raws) {
   });
   fruits.push({
     rule: "legacy-surface",
-    fix: "Register on document.modelContext. Chrome 156 has no navigator.modelContext, so tools put there reach no agent.",
+    fix: "Register on document.modelContext. Chrome has no navigator.modelContext, so tools put there reach no agent.",
     sites: rows.filter((r) => r.legacy_surface === 1).length,
     findings: rows.reduce((n, r) => n + (Number(r.legacy_tools) || 0), 0),
     tools_flipped: null,
