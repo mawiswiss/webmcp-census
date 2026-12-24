@@ -12,6 +12,6 @@ On 13 October 2026 the census loaded the 2,964 live sites of the webmcp.com dire
 - 38.6% of tools carry no annotation at all. `consequentialHint` is on 1.2% of tools.
 - The most common finding: 673 sites accept input their own schema calls invalid. It does not fail a tool, and it only matters when the answer is wrong for that input.
 
-![Share of executed read-only tools that pass, by directory category](pass-rate.svg)
+![Share of executed read-only tools that pass, by directory category](https://raw.githubusercontent.com/mawiswiss/webmcp-census/v2026.3/report/pass-rate.svg)
 
-The numbers come from [`data/summary.json`](../data/summary.json) and [`data/learnings.json`](../data/learnings.json), the method and its limits are in [METHOD.md](../METHOD.md). The other charts: [top findings](top-findings.svg), [annotations](annotations.svg), [Ora grade against execution](ora-vs-execution.svg).
+The numbers come from [`data/summary.json`](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/data/summary.json) and [`data/learnings.json`](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/data/learnings.json), the method and its limits are in [METHOD.md](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/METHOD.md). The other charts: [top findings](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/report/top-findings.svg), [annotations](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/report/annotations.svg), [Ora grade against execution](https://github.com/mawiswiss/webmcp-census/blob/v2026.3/report/ora-vs-execution.svg).
