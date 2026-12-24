@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { summarizeSite, summarize, toCsv } from "./lib/aggregate.mjs";
 import { learnings } from "./lib/learnings.mjs";
+import { versionsOf } from "./lib/versions.mjs";
 
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
 const directory = read("data/directory.json");
@@ -13,4 +14,6 @@ const summary = summarize(rows);
 writeFileSync("data/census.csv", toCsv(rows));
 writeFileSync("data/summary.json", JSON.stringify(summary, null, 2) + "\n");
 writeFileSync("data/learnings.json", JSON.stringify(learnings(rows, raws, summary), null, 2) + "\n");
+const stored = existsSync("data/versions.json") ? read("data/versions.json") : {};
+writeFileSync("data/versions.json", JSON.stringify(versionsOf(raws, directory.fetchedAt, stored), null, 2) + "\n");
 console.log(JSON.stringify({ sites: summary.sites, tools: summary.tools, runs: summary.runs, sites_with_readonly_writes: summary.sites_with_readonly_writes }, null, 2));
