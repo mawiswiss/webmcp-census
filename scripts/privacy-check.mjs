@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
-import { leaksIn, queriesIn } from "../src/lib/privacy.mjs";
+import { basename, join } from "node:path";
+import { leaksIn, queriesIn, withoutSiteText } from "../src/lib/privacy.mjs";
 
 const problems = [];
 let seen = 0;
@@ -9,12 +9,12 @@ const visit = (path) => {
     for (const name of readdirSync(path)) visit(join(path, name));
     return;
   }
-  if (!/\.(json|csv|log|md)$/.test(path)) return;
+  if (!/\.(json|csv|log|md)$/.test(path) || basename(path) === "directory.json") return;
   seen++;
   const text = readFileSync(path, "utf8");
-  for (const leak of leaksIn(text)) problems.push(`${path}: ${leak}`);
-  if (!path.endsWith(".json")) return;
-  const record = JSON.parse(text);
+  const record = path.endsWith(".json") ? JSON.parse(text) : null;
+  for (const leak of leaksIn(record ? JSON.stringify(withoutSiteText(record)) : text)) problems.push(`${path}: ${leak}`);
+  if (!record) return;
   if (Array.isArray(record.pages)) for (const q of queriesIn(record)) problems.push(`${path}: query string in ${q}`);
 };
 const targets = process.argv.slice(2).length ? process.argv.slice(2) : ["data"];

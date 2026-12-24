@@ -1,0 +1,167 @@
+name: census
+
+on:
+  schedule:
+    - cron: "17 2 22 3,6,9,12 *"
+  workflow_dispatch:
+    inputs:
+      trial:
+        description: Audit a small sample, open no pull request and no release
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: census
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      quarter: ${{ steps.plan.outputs.quarter }}
+      audit: ${{ steps.plan.outputs.audit }}
+      ora: ${{ steps.plan.outputs.ora }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: npm run fetch
+      - if: inputs.trial
+        run: node scripts/slice-directory.mjs 1/150
+      - id: plan
+        run: node scripts/plan-run.mjs | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: directory
+          path: data/directory.json
+
+  audit:
+    needs: directory
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: ${{ fromJSON(needs.directory.outputs.audit) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: directory
+          path: data
+      - run: node scripts/slice-directory.mjs ${{ matrix.shard }}
+      - run: npm run census
+      - run: npm run census -- --retry-errors
+      - uses: actions/upload-artifact@v7
+        with:
+          name: raw-${{ strategy.job-index }}
+          path: data/raw
+
+  ora:
+    needs: directory
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      # One at a time: Ora's limit of 10 requests a minute holds for the whole run.
+      max-parallel: 1
+      matrix:
+        shard: ${{ fromJSON(needs.directory.outputs.ora) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: directory
+          path: data
+      - run: node scripts/slice-directory.mjs ${{ matrix.shard }}
+      - run: npm run ora
+      - name: Ask again for scores that did not come back
+        run: npm run ora
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ora-${{ strategy.job-index }}
+          path: data/ora
+
+  publish:
+    needs: [directory, audit, ora]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUARTER: ${{ needs.directory.outputs.quarter }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: directory
+          path: data
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: raw-*
+          path: data/raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ora-*
+          path: data/ora
+          merge-multiple: true
+      - run: node scripts/check-complete.mjs
+      - run: npm run aggregate
+      - run: node scripts/privacy-check.mjs
+      - run: node scripts/pr-body.mjs "$QUARTER" | tee body.md >> "$GITHUB_STEP_SUMMARY"
+      - run: node scripts/pr-body.mjs "$QUARTER" --release > notes.md
+      - run: tar -czf "webmcp-census-$QUARTER-raw.tar.gz" data/raw data/ora data/directory.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: |
+            webmcp-census-*-raw.tar.gz
+            data/census.csv
+            data/*.json
+            !data/directory.json
+      - name: Push the data branch
+        if: ${{ !inputs.trial }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "census/$QUARTER"
+          git add data/census.csv data/summary.json data/learnings.json data/versions.json
+          git commit -m "feat(census): add the $QUARTER census data"
+          git push --force origin "census/$QUARTER"
+      - name: Draft the release with the raw data
+        if: ${{ !inputs.trial }}
+        run: |
+          tag="v${QUARTER%-q*}.${QUARTER#*-q}"
+          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --draft --title "$QUARTER" --notes-file notes.md
+          gh release upload "$tag" "webmcp-census-$QUARTER-raw.tar.gz" --clobber
+      - name: Open the pull request
+        if: ${{ !inputs.trial }}
+        run: |
+          gh pr view "census/$QUARTER" > /dev/null 2>&1 ||
+            gh pr create --head "census/$QUARTER" --base main --title "feat(census): add the $QUARTER census data" --body-file body.md

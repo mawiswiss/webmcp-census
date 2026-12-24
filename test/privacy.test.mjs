@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { homedir } from "node:os";
-import { leaksIn, queriesIn } from "../src/lib/privacy.mjs";
+import { leaksIn, queriesIn, withoutSiteText } from "../src/lib/privacy.mjs";
 
 const markers = [homedir(), "America/Denver", "America%2FDenver"];
 
@@ -18,4 +18,10 @@ test("queriesIn reports stored URLs that still carry a query, but not the reques
   const raw = { pages: [{ url: "https://h.example/?lang=en", snapshot: { url: "https://h.example/", frames: [{ url: "https://w.example/w?tz=x" }] }, smoke: { runs: [{ navigatedTo: "https://h.example/n?s=1", writes: [{ url: "https://ga.example/c" }] }] } }] };
   assert.deepEqual(queriesIn(raw), [".pages[].snapshot.frames[].url", ".pages[].smoke.runs[].navigatedTo"]);
   assert.deepEqual(queriesIn({ pages: [{ url: "https://h.example/?a=1" }] }), []);
+});
+
+test("an address a site publishes in its own tool text is not a leak, one in an error is", () => {
+  const record = (error) => ({ host: "h.example", pages: [{ url: "https://h.example/", error, contract: { d: "10.0.0.1" }, snapshot: { url: "https://h.example/", tools: [{ description: "Ping 192.168.1.1" }] } }] });
+  assert.deepEqual(leaksIn(JSON.stringify(withoutSiteText(record("timeout"))), markers), []);
+  assert.deepEqual(leaksIn(JSON.stringify(withoutSiteText(record("connect 10.1.2.3"))), markers), ["private IP address"]);
 });

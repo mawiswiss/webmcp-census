@@ -16,6 +16,14 @@ export function leaksIn(text, markers = machineMarkers()) {
   return found;
 }
 
+export function withoutSiteText(record) {
+  if (!Array.isArray(record.pages)) return record;
+  return {
+    ...record,
+    pages: record.pages.map(({ contract, ...page }) => (page.snapshot ? { ...page, snapshot: { ...page.snapshot, tools: [] } } : page)),
+  };
+}
+
 export function queriesIn(value, path = "", found = []) {
   if (Array.isArray(value)) {
     for (const item of value) queriesIn(item, `${path}[]`, found);
