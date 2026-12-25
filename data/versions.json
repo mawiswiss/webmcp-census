@@ -1,14 +1,14 @@
 {
-  "audit": "0.3.0",
-  "engine": "0.3.0",
-  "chromium": "156.0.8078.4",
-  "playwright": "1.64.0",
-  "node": "v24.11.1",
+  "audit": "0.8.1",
+  "engine": "0.8.1",
+  "chromium": "161.0.8219.4",
+  "playwright": "1.66.1",
+  "node": "v24.24.0",
   "callLimitMs": 20000,
   "budgetMs": 180000,
   "loadTimeoutMs": 15000,
-  "directoryFetchedAt": "2026-10-12T07:06:41.263Z",
-  "firstAudit": "2026-10-13T03:54:19.719Z",
-  "lastAudit": "2026-10-13T10:05:38.266Z",
-  "hosts": 2943
+  "directoryFetchedAt": "2026-12-24T09:23:27.012Z",
+  "firstAudit": "2026-12-24T09:24:07.958Z",
+  "lastAudit": "2026-12-25T16:15:05.959Z",
+  "hosts": 9348
 }
