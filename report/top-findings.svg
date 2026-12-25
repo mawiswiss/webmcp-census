@@ -25,46 +25,44 @@
   <text class="title" x="24" y="32">Most common findings, by number of sites</text>
   <line class="grid" x1="254" x2="254" y1="56" y2="424"/>
   <text class="muted" x="254" y="442" text-anchor="middle">0</text>
-  <line class="grid" x1="364.2857142857143" x2="364.2857142857143" y1="56" y2="424"/>
-  <text class="muted" x="364.2857142857143" y="442" text-anchor="middle">200</text>
-  <line class="grid" x1="474.57142857142856" x2="474.57142857142856" y1="56" y2="424"/>
-  <text class="muted" x="474.57142857142856" y="442" text-anchor="middle">400</text>
-  <line class="grid" x1="584.8571428571429" x2="584.8571428571429" y1="56" y2="424"/>
-  <text class="muted" x="584.8571428571429" y="442" text-anchor="middle">600</text>
+  <line class="grid" x1="387.1034482758621" x2="387.1034482758621" y1="56" y2="424"/>
+  <text class="muted" x="387.1034482758621" y="442" text-anchor="middle">1,000</text>
+  <line class="grid" x1="520.2068965517242" x2="520.2068965517242" y1="56" y2="424"/>
+  <text class="muted" x="520.2068965517242" y="442" text-anchor="middle">2,000</text>
   <text class="label" x="242" y="83" text-anchor="end">result-accepts-invalid-input</text>
-  <path class="mark" d="M254,70 H621.1114285714286 Q625.1114285714286,70 625.1114285714286,74 V84 Q625.1114285714286,88 621.1114285714286,88 H254 Z"/>
-  <text class="value" x="633.1114285714286" y="83">673</text>
-  <text class="label" x="242" y="113" text-anchor="end">param-description-missing</text>
-  <path class="mark" d="M254,100 H568.1742857142857 Q572.1742857142857,100 572.1742857142857,104 V114 Q572.1742857142857,118 568.1742857142857,118 H254 Z"/>
-  <text class="value" x="580.1742857142857" y="113">577</text>
-  <text class="label" x="242" y="143" text-anchor="end">result-too-large</text>
-  <path class="mark" d="M254,130 H563.7628571428571 Q567.7628571428571,130 567.7628571428571,134 V144 Q567.7628571428571,148 563.7628571428571,148 H254 Z"/>
-  <text class="value" x="575.7628571428571" y="143">569</text>
+  <path class="mark" d="M254,70 H625.8841379310345 Q629.8841379310345,70 629.8841379310345,74 V84 Q629.8841379310345,88 625.8841379310345,88 H254 Z"/>
+  <text class="value" x="637.8841379310345" y="83">2,824</text>
+  <text class="label" x="242" y="113" text-anchor="end">result-too-large</text>
+  <path class="mark" d="M254,100 H603.5227586206897 Q607.5227586206897,100 607.5227586206897,104 V114 Q607.5227586206897,118 603.5227586206897,118 H254 Z"/>
+  <text class="value" x="615.5227586206897" y="113">2,656</text>
+  <text class="label" x="242" y="143" text-anchor="end">param-description-missing</text>
+  <path class="mark" d="M254,130 H581.6937931034483 Q585.6937931034483,130 585.6937931034483,134 V144 Q585.6937931034483,148 581.6937931034483,148 H254 Z"/>
+  <text class="value" x="593.6937931034483" y="143">2,492</text>
   <text class="label" x="242" y="173" text-anchor="end">capability-trifecta</text>
-  <path class="mark" d="M254,160 H515.7885714285715 Q519.7885714285715,160 519.7885714285715,164 V174 Q519.7885714285715,178 515.7885714285715,178 H254 Z"/>
-  <text class="value" x="527.7885714285715" y="173">482</text>
-  <text class="label" x="242" y="203" text-anchor="end">result-error-on-valid-input</text>
-  <path class="mark" d="M254,190 H447.4114285714286 Q451.4114285714286,190 451.4114285714286,194 V204 Q451.4114285714286,208 447.4114285714286,208 H254 Z"/>
-  <text class="value" x="459.4114285714286" y="203">358</text>
-  <text class="label" x="242" y="233" text-anchor="end">naming-consistency</text>
-  <path class="mark" d="M254,220 H393.92285714285714 Q397.92285714285714,220 397.92285714285714,224 V234 Q397.92285714285714,238 393.92285714285714,238 H254 Z"/>
-  <text class="value" x="405.92285714285714" y="233">261</text>
+  <path class="mark" d="M254,160 H429.55655172413793 Q433.55655172413793,160 433.55655172413793,164 V174 Q433.55655172413793,178 429.55655172413793,178 H254 Z"/>
+  <text class="value" x="441.55655172413793" y="173">1,349</text>
+  <text class="label" x="242" y="203" text-anchor="end">result-contains-null</text>
+  <path class="mark" d="M254,190 H422.2358620689655 Q426.2358620689655,190 426.2358620689655,194 V204 Q426.2358620689655,208 422.2358620689655,208 H254 Z"/>
+  <text class="value" x="434.2358620689655" y="203">1,294</text>
+  <text class="label" x="242" y="233" text-anchor="end">result-error-on-valid-input</text>
+  <path class="mark" d="M254,220 H415.4475862068965 Q419.4475862068965,220 419.4475862068965,224 V234 Q419.4475862068965,238 415.4475862068965,238 H254 Z"/>
+  <text class="value" x="427.4475862068965" y="233">1,243</text>
   <text class="label" x="242" y="263" text-anchor="end">param-description-length</text>
-  <path class="mark" d="M254,250 H380.13714285714286 Q384.13714285714286,250 384.13714285714286,254 V264 Q384.13714285714286,268 380.13714285714286,268 H254 Z"/>
-  <text class="value" x="392.13714285714286" y="263">236</text>
-  <text class="label" x="242" y="293" text-anchor="end">result-contains-null</text>
-  <path class="mark" d="M254,280 H366.3514285714286 Q370.3514285714286,280 370.3514285714286,284 V294 Q370.3514285714286,298 366.3514285714286,298 H254 Z"/>
-  <text class="value" x="378.3514285714286" y="293">211</text>
-  <text class="label" x="242" y="323" text-anchor="end">description-length</text>
-  <path class="mark" d="M254,310 H361.94 Q365.94,310 365.94,314 V324 Q365.94,328 361.94,328 H254 Z"/>
-  <text class="value" x="373.94" y="323">203</text>
-  <text class="label" x="242" y="353" text-anchor="end">result-string-json</text>
-  <path class="mark" d="M254,340 H344.8457142857143 Q348.8457142857143,340 348.8457142857143,344 V354 Q348.8457142857143,358 344.8457142857143,358 H254 Z"/>
-  <text class="value" x="356.8457142857143" y="353">172</text>
-  <text class="label" x="242" y="383" text-anchor="end">similar-descriptions</text>
-  <path class="mark" d="M254,370 H302.3857142857143 Q306.3857142857143,370 306.3857142857143,374 V384 Q306.3857142857143,388 302.3857142857143,388 H254 Z"/>
-  <text class="value" x="314.3857142857143" y="383">95</text>
-  <text class="label" x="242" y="413" text-anchor="end">schema-unsupported-keywords</text>
-  <path class="mark" d="M254,400 H300.18 Q304.18,400 304.18,404 V414 Q304.18,418 300.18,418 H254 Z"/>
-  <text class="value" x="312.18" y="413">91</text>
+  <path class="mark" d="M254,250 H376.44827586206895 Q380.44827586206895,250 380.44827586206895,254 V264 Q380.44827586206895,268 376.44827586206895,268 H254 Z"/>
+  <text class="value" x="388.44827586206895" y="263">950</text>
+  <text class="label" x="242" y="293" text-anchor="end">description-length</text>
+  <path class="mark" d="M254,280 H349.0289655172414 Q353.0289655172414,280 353.0289655172414,284 V294 Q353.0289655172414,298 349.0289655172414,298 H254 Z"/>
+  <text class="value" x="361.0289655172414" y="293">744</text>
+  <text class="label" x="242" y="323" text-anchor="end">similar-descriptions</text>
+  <path class="mark" d="M254,310 H315.8862068965517 Q319.8862068965517,310 319.8862068965517,314 V324 Q319.8862068965517,328 315.8862068965517,328 H254 Z"/>
+  <text class="value" x="327.8862068965517" y="323">495</text>
+  <text class="label" x="242" y="353" text-anchor="end">schema-unsupported-keywords</text>
+  <path class="mark" d="M254,340 H308.0331034482759 Q312.0331034482759,340 312.0331034482759,344 V354 Q312.0331034482759,358 308.0331034482759,358 H254 Z"/>
+  <text class="value" x="320.0331034482759" y="353">436</text>
+  <text class="label" x="242" y="383" text-anchor="end">naming-consistency</text>
+  <path class="mark" d="M254,370 H291.1289655172414 Q295.1289655172414,370 295.1289655172414,374 V384 Q295.1289655172414,388 291.1289655172414,388 H254 Z"/>
+  <text class="value" x="303.1289655172414" y="383">309</text>
+  <text class="label" x="242" y="413" text-anchor="end">too-many-tools</text>
+  <path class="mark" d="M254,400 H286.33724137931034 Q290.33724137931034,400 290.33724137931034,404 V414 Q290.33724137931034,418 286.33724137931034,418 H254 Z"/>
+  <text class="value" x="298.33724137931034" y="413">273</text>
 </svg>

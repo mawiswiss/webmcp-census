@@ -1,7 +1,7 @@
 {
   "name": "webmcp-readiness",
-  "version": "2026.3.0",
-  "description": "What the WebMCP Census found when it called the read-only WebMCP tools of 2,964 sites: the baseline, what good sites do differently, the common failures with their fix, and a checklist before a tool goes live.",
+  "version": "2026.4.0",
+  "description": "What the WebMCP Census found when it called the read-only WebMCP tools of 9,397 sites: the baseline, what good sites do differently, the common failures with their fix, and a checklist before a tool goes live.",
   "author": {
     "name": "Marc Wieland",
     "email": "mail@marcwieland.name",

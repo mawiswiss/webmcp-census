@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" width="720" height="344" role="img" aria-labelledby="t d">
   <title id="t">Executed read-only tools that pass, by category</title>
-  <desc id="d">Share of executed tools that passed every valid call, per directory category. All sites: 68.7%. Source: data/summary.json by_category.tools_passed_pct.</desc>
+  <desc id="d">Share of executed tools that passed every valid call, per directory category. All sites: 70.3%. Source: data/summary.json by_category.tools_passed_pct.</desc>
   <style>
     .surface { fill: #fcfcfb; }
     .mark { fill: #2a78d6; }
@@ -33,28 +33,28 @@
   <text class="muted" x="543.5" y="322" text-anchor="middle">75%</text>
   <line class="grid" x1="640" x2="640" y1="56" y2="304"/>
   <text class="muted" x="640" y="322" text-anchor="middle">100%</text>
-  <text class="label" x="242" y="83" text-anchor="end">Productivity &amp; Business (326 sites)</text>
-  <path class="mark" d="M254,70 H555.326 Q559.326,70 559.326,74 V84 Q559.326,88 555.326,88 H254 Z"/>
-  <text class="value" x="567.326" y="83">79.1%</text>
-  <text class="label" x="242" y="113" text-anchor="end">Media &amp; Personal (178 sites)</text>
-  <path class="mark" d="M254,100 H530.6220000000001 Q534.6220000000001,100 534.6220000000001,104 V114 Q534.6220000000001,118 530.6220000000001,118 H254 Z"/>
-  <text class="value" x="542.6220000000001" y="113">72.7%</text>
-  <text class="label" x="242" y="143" text-anchor="end">AI &amp; Agents (157 sites)</text>
-  <path class="mark" d="M254,130 H518.656 Q522.656,130 522.656,134 V144 Q522.656,148 518.656,148 H254 Z"/>
-  <text class="value" x="530.656" y="143">69.6%</text>
-  <text class="label" x="242" y="173" text-anchor="end">Finance &amp; Crypto (81 sites)</text>
-  <path class="mark" d="M254,160 H515.954 Q519.954,160 519.954,164 V174 Q519.954,178 515.954,178 H254 Z"/>
-  <text class="value" x="527.954" y="173">68.9%</text>
-  <text class="label" x="242" y="203" text-anchor="end">Health &amp; Education (118 sites)</text>
-  <path class="mark" d="M254,190 H502.058 Q506.058,190 506.058,194 V204 Q506.058,208 502.058,208 H254 Z"/>
-  <text class="value" x="514.058" y="203">65.3%</text>
-  <text class="label" x="242" y="233" text-anchor="end">Commerce (367 sites)</text>
-  <path class="mark" d="M254,220 H501.28599999999994 Q505.28599999999994,220 505.28599999999994,224 V234 Q505.28599999999994,238 501.28599999999994,238 H254 Z"/>
-  <text class="value" x="513.286" y="233">65.1%</text>
-  <text class="label" x="242" y="263" text-anchor="end">Developer Tools (194 sites)</text>
-  <path class="mark" d="M254,250 H495.11 Q499.11,250 499.11,254 V264 Q499.11,268 495.11,268 H254 Z"/>
-  <text class="value" x="507.11" y="263">63.5%</text>
-  <text class="label" x="242" y="293" text-anchor="end">Travel &amp; Events (327 sites)</text>
-  <path class="mark" d="M254,280 H475.81 Q479.81,280 479.81,284 V294 Q479.81,298 475.81,298 H254 Z"/>
-  <text class="value" x="487.81" y="293">58.5%</text>
+  <text class="label" x="242" y="83" text-anchor="end">Travel &amp; Events (542 sites)</text>
+  <path class="mark" d="M254,70 H547.992 Q551.992,70 551.992,74 V84 Q551.992,88 547.992,88 H254 Z"/>
+  <text class="value" x="559.992" y="83">77.2%</text>
+  <text class="label" x="242" y="113" text-anchor="end">Productivity &amp; Business (1313 sites)</text>
+  <path class="mark" d="M254,100 H535.254 Q539.254,100 539.254,104 V114 Q539.254,118 535.254,118 H254 Z"/>
+  <text class="value" x="547.254" y="113">73.9%</text>
+  <text class="label" x="242" y="143" text-anchor="end">Finance &amp; Crypto (272 sites)</text>
+  <path class="mark" d="M254,130 H531.78 Q535.78,130 535.78,134 V144 Q535.78,148 531.78,148 H254 Z"/>
+  <text class="value" x="543.78" y="143">73.0%</text>
+  <text class="label" x="242" y="173" text-anchor="end">Developer Tools (1097 sites)</text>
+  <path class="mark" d="M254,160 H527.9200000000001 Q531.9200000000001,160 531.9200000000001,164 V174 Q531.9200000000001,178 527.9200000000001,178 H254 Z"/>
+  <text class="value" x="539.9200000000001" y="173">72.0%</text>
+  <text class="label" x="242" y="203" text-anchor="end">Media &amp; Personal (858 sites)</text>
+  <path class="mark" d="M254,190 H524.06 Q528.06,190 528.06,194 V204 Q528.06,208 524.06,208 H254 Z"/>
+  <text class="value" x="536.06" y="203">71.0%</text>
+  <text class="label" x="242" y="233" text-anchor="end">AI &amp; Agents (589 sites)</text>
+  <path class="mark" d="M254,220 H521.744 Q525.744,220 525.744,224 V234 Q525.744,238 521.744,238 H254 Z"/>
+  <text class="value" x="533.744" y="233">70.4%</text>
+  <text class="label" x="242" y="263" text-anchor="end">Health &amp; Education (629 sites)</text>
+  <path class="mark" d="M254,250 H520.2 Q524.2,250 524.2,254 V264 Q524.2,268 520.2,268 H254 Z"/>
+  <text class="value" x="532.2" y="263">70.0%</text>
+  <text class="label" x="242" y="293" text-anchor="end">Commerce (963 sites)</text>
+  <path class="mark" d="M254,280 H470.02 Q474.02,280 474.02,284 V294 Q474.02,298 470.02,298 H254 Z"/>
+  <text class="value" x="482.02" y="293">57.0%</text>
 </svg>

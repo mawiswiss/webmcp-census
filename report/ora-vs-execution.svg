@@ -33,30 +33,30 @@
   <text class="muted" x="70" y="127" text-anchor="end">80%</text>
   <line class="grid" x1="80" x2="680" y1="64" y2="64"/>
   <text class="muted" x="70" y="68" text-anchor="end">90%</text>
-  <line class="ref" x1="80" x2="680" y1="189.67" y2="189.67"/>
-  <text class="muted" x="680" y="183.67" text-anchor="end">all sites 68.7%</text>
-  <circle class="dot" cx="130" cy="142.46999999999997" r="6"/>
-  <text class="value" x="130" y="128.46999999999997" text-anchor="middle">76.7%</text>
+  <line class="ref" x1="80" x2="680" y1="180.23000000000002" y2="180.23000000000002"/>
+  <text class="muted" x="680" y="174.23000000000002" text-anchor="end">all sites 70.3%</text>
+  <circle class="dot" cx="130" cy="176.1" r="6"/>
+  <text class="value" x="130" y="162.1" text-anchor="middle">71.0%</text>
   <text class="label" x="130" y="324" text-anchor="middle">A+</text>
-  <text class="muted" x="130" y="342" text-anchor="middle">24 sites</text>
-  <circle class="dot" cx="230" cy="114.15" r="6"/>
-  <text class="value" x="230" y="100.15" text-anchor="middle">81.5%</text>
+  <text class="muted" x="130" y="342" text-anchor="middle">38 sites</text>
+  <circle class="dot" cx="230" cy="117.1" r="6"/>
+  <text class="value" x="230" y="103.1" text-anchor="middle">81.0%</text>
   <text class="label" x="230" y="324" text-anchor="middle">A</text>
-  <text class="muted" x="230" y="342" text-anchor="middle">56 sites</text>
-  <circle class="dot" cx="330" cy="156.63000000000002" r="6"/>
-  <text class="value" x="330" y="142.63000000000002" text-anchor="middle">74.3%</text>
+  <text class="muted" x="230" y="342" text-anchor="middle">98 sites</text>
+  <circle class="dot" cx="330" cy="128.9" r="6"/>
+  <text class="value" x="330" y="114.9" text-anchor="middle">79.0%</text>
   <text class="label" x="330" y="324" text-anchor="middle">B</text>
-  <text class="muted" x="330" y="342" text-anchor="middle">130 sites</text>
-  <circle class="dot" cx="430" cy="194.98000000000002" r="6"/>
-  <text class="value" x="430" y="218.98000000000002" text-anchor="middle">67.8%</text>
+  <text class="muted" x="330" y="342" text-anchor="middle">288 sites</text>
+  <circle class="dot" cx="430" cy="155.45" r="6"/>
+  <text class="value" x="430" y="141.45" text-anchor="middle">74.5%</text>
   <text class="label" x="430" y="324" text-anchor="middle">C</text>
-  <text class="muted" x="430" y="342" text-anchor="middle">169 sites</text>
-  <circle class="dot" cx="530" cy="183.76999999999998" r="6"/>
-  <text class="value" x="530" y="169.76999999999998" text-anchor="middle">69.7%</text>
+  <text class="muted" x="430" y="342" text-anchor="middle">368 sites</text>
+  <circle class="dot" cx="530" cy="140.11000000000004" r="6"/>
+  <text class="value" x="530" y="126.11000000000004" text-anchor="middle">77.1%</text>
   <text class="label" x="530" y="324" text-anchor="middle">D</text>
-  <text class="muted" x="530" y="342" text-anchor="middle">89 sites</text>
-  <circle class="dot" cx="630" cy="217.4" r="6"/>
-  <text class="value" x="630" y="241.4" text-anchor="middle">64.0%</text>
+  <text class="muted" x="530" y="342" text-anchor="middle">188 sites</text>
+  <circle class="dot" cx="630" cy="143.65" r="6"/>
+  <text class="value" x="630" y="129.65" text-anchor="middle">76.5%</text>
   <text class="label" x="630" y="324" text-anchor="middle">F</text>
-  <text class="muted" x="630" y="342" text-anchor="middle">22 sites</text>
+  <text class="muted" x="630" y="342" text-anchor="middle">41 sites</text>
 </svg>

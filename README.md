@@ -2,31 +2,32 @@
 
 Does Chrome see the WebMCP tools that websites register, and do they work when an agent calls them? The WebMCP Census checks every site in the [webmcp.com](https://webmcp.com) directory once a quarter and publishes what it finds.
 
-By [Marc Wieland](https://marcwieland.name), who writes about WebMCP, AI agents and the web. The full Q3 2026 report is on his blog: [The WebMCP Census, Q3 2026: I called 3,842 website tools to see what works](https://marcwieland.name/webmcp-census-q3-2026/).
+By [Marc Wieland](https://marcwieland.name), who writes about WebMCP, AI agents and the web. The latest report is [Q4 2026](report/census-2026-q4.md). The full Q3 2026 report is on his blog: [The WebMCP Census, Q3 2026: I called 3,842 website tools to see what works](https://marcwieland.name/webmcp-census-q3-2026/).
 
 Use it in two ways:
 
 1. Research: the data is open, one row per site. See [The data](#the-data).
 2. Better WebMCP tools: give the findings to your coding agent as a skill. See [Get started](#get-started).
 
-## What the Q3 2026 census found
+## What the Q4 2026 census found
 
-No stable browser ships WebMCP yet. Chrome's origin trial now runs to Chrome 162 without a shipping date, and Edge runs one too. So every site here is early, and some support is better than none.
+No stable browser ships WebMCP yet. Chrome's team asked on 23 December 2026 to ship it in Chrome 162, and that request is still open. The origin trial runs to Chrome 166, and Edge runs one too. So every site here is early, and some support is better than none.
 
-- 2,964 sites are in the directory. 1,748 of them, 59% of the sites checked, showed tools Chrome could see. 933 showed none. About half of those use a polyfill that never hands over to Chrome's own WebMCP.
-- 931 sites had tools labelled read-only that the census could call safely. 832 of them had at least one tool that worked on every call, and 455 had only tools that did.
-- 3,842 tools were called. 69% worked on every call under the audit's strict rules. Most of the rest trip over a detail: a `null` in the answer, a made-up id the site does not know, a login, or an edge value. Counting those as working, about 85% work.
-- Labels are thin. 39% of tools carry none, and only 1.2% say that they change something.
-- Productivity and business tools work most often, 79%. Travel and events sites show tools most often, 73%, but their tools work least often, 59%. Commerce has the fewest sites where every tool works, 38%.
-- [Ora](https://ora.ai) graded 766 of these sites. Sites with an A show tools to Chrome more often, but the grade says almost nothing about whether the tools work.
+- 9,397 sites are in the directory, up from 2,964 in Q3. 6,263 of them, 67% of the sites checked, showed tools Chrome could see. 2,485 showed none. More than a third of those use a polyfill that never hands over to Chrome's own WebMCP.
+- The increase comes from new sites. Among the sites of Q3, the share with tools fell from 59% to 56%, because 185 hotels lost the same five tools.
+- 4,414 sites had tools labelled read-only that the census could call safely. 3,861 of them had at least one tool that worked on every call, and 2,323 had only tools that did.
+- 18,607 tools were called. 70% worked on every call under the audit's strict rules. Most of the rest trip over a detail: a `null` in the answer, a made-up id the site does not know, a login, or an edge value. Counting those as working, about 86% work.
+- Labels are thin. 33% of tools carry none, and only 1.4% say that they change something.
+- Travel and events tools work most often, 77%, but these sites show tools least often, 54%. Developer tools sites show them most often, 73%. Commerce tools work least often, 57%, and commerce has the fewest sites where every tool works, 41%.
+- [Ora](https://ora.ai) graded 1,491 of these sites. Sites with an A show tools to Chrome more often, but the grade says almost nothing about whether the tools work.
 
 A finding is what an audit rule flags, not proof that an agent had a problem. [METHOD.md](METHOD.md) says which findings fail a tool.
 
 ## How the data was collected
 
-- A script opened each site in Chrome 156 with WebMCP switched on: the homepage and up to two pages the directory lists tools on. It respects robots.txt.
+- A script opened each site in Chrome 161 with WebMCP switched on: the homepage and up to two pages the directory lists tools on. It respects robots.txt.
 - It called only tools labelled read-only (`readOnlyHint`) whose name has no risky word such as `send` or `delete`.
-- The inputs come from each tool's own schema, through Pascal Birchler's [@swissspidy/webmcp-audit](https://www.npmjs.com/package/@swissspidy/webmcp-audit): one call with the required parameters, one with all of them, one per edge value such as an empty string, and up to six wrong inputs. Every call uses a different input. A tool got 3.5 calls with valid input on average, and a tool without parameters gets one.
+- The inputs come from each tool's own schema, through Pascal Birchler's [@swissspidy/webmcp-audit](https://www.npmjs.com/package/@swissspidy/webmcp-audit): one call with the required parameters, one with all of them, one per edge value such as an empty string, and up to six wrong inputs. Every call uses a different input. A tool got 3.0 calls with valid input on average, and a tool without parameters gets one.
 - A tool passes when every valid call comes back without an error and without `null`.
 - The first run called a tool again on every page that listed it. Those repeats are left out of the data, and the census now calls each tool once per site.
 - No answers are stored.
