@@ -1,11 +1,11 @@
 ---
 name: webmcp-readiness
-description: "Use when adding, reviewing or fixing WebMCP tools on a website: document.modelContext.registerTool, declarative form tools (toolname), annotations such as readOnlyHint and consequentialHint, input schemas and tool results. Carries the WebMCP API as specified and as Chrome 156 implements it, what the WebMCP Census of 2,964 sites found that most sites get right and wrong, the quick wins, and how to check tools with Pascal Birchler's ESLint plugin, linter, Playwright fixture and audit."
+description: "Use when adding, reviewing or fixing WebMCP tools on a website: document.modelContext.registerTool, declarative form tools (toolname), annotations such as readOnlyHint and consequentialHint, input schemas and tool results. Carries the WebMCP API as specified and as Chrome 156 implements it, what the WebMCP Census of 9,397 sites found that most sites get right and wrong, the quick wins, and how to check tools with Pascal Birchler's ESLint plugin, linter, Playwright fixture and audit."
 ---
 
 # WebMCP readiness
 
-By Marc Wieland (https://marcwieland.name), from the WebMCP Census, Q3 2026, run on 13th October 2026. The latest version of this skill lives at https://github.com/mawiswiss/webmcp-census/blob/main/plugin/skills/webmcp-readiness/SKILL.md, the data at https://github.com/mawiswiss/webmcp-census.
+By Marc Wieland (https://marcwieland.name), from the WebMCP Census, Q4 2026, run on 24th and 25th December 2026. The latest version of this skill lives at https://github.com/mawiswiss/webmcp-census/blob/main/plugin/skills/webmcp-readiness/SKILL.md, the data at https://github.com/mawiswiss/webmcp-census.
 
 ## How to use this skill
 
@@ -22,7 +22,7 @@ As of the spec draft of 9th October 2026 (https://webmachinelearning.github.io/w
 ### Where it lives and where it runs
 
 - The API is `document.modelContext`, in secure contexts only (HTTPS or localhost). Chrome removed `navigator.modelContext` in Chrome 152. A polyfill must hand over to the native `document.modelContext` when it exists.
-- No stable browser ships it yet. Chrome runs an origin trial from Chrome 149, extended to Chrome 162, with no shipping date. Edge runs its own origin trial. Firefox is neutral, Safari opposes it.
+- No stable browser ships it yet. Chrome runs an origin trial from Chrome 149, extended to Chrome 166. On 23rd December 2026 its team asked to ship WebMCP in Chrome 162, with a changed API (https://github.com/webmachinelearning/webmcp/pull/375). This section describes the API of the origin trial, so check the current spec before relying on it. Edge runs its own origin trial. Mozilla supports the proposal, Apple opposes it.
 - To test locally, switch on `chrome://flags/#enable-webmcp-testing`. DevTools then lists the tools under Application, WebMCP, logs every call and runs a tool by hand.
 
 ### Registering a tool
@@ -89,32 +89,32 @@ Chrome recommends names up to 30 characters, descriptions up to 500, parameter d
 
 ## What the census found
 
-The census loaded the 2,964 sites of the webmcp.com directory in Chrome 156 with WebMCP on. 1,748 showed tools Chrome could see. On 931 sites it called the 3,842 tools labelled read-only that had no risky word such as `send` in the name, 13,616 calls with valid input in total. Under the audit's strict rules, 68.7% of those tools worked on every call. Counting the ones that only stumble over a `null`, a made-up id, a login or an edge value, 84.6% work. The numbers come from [`summary.json`](https://github.com/mawiswiss/webmcp-census/blob/main/data/summary.json) and [`learnings.json`](https://github.com/mawiswiss/webmcp-census/blob/main/data/learnings.json).
+The census loaded the 9,397 sites of the webmcp.com directory in Chrome 161 with WebMCP on. 6,263 showed tools Chrome could see. On 4,414 sites it called the 18,607 tools labelled read-only that had no risky word such as `send` in the name, 55,146 calls with valid input in total. Under the audit's strict rules, 70.3% of those tools worked on every call. Counting the ones that only stumble over a `null`, a made-up id, a login or an edge value, 86.2% work. The numbers come from [`summary.json`](https://github.com/mawiswiss/webmcp-census/blob/main/data/summary.json) and [`learnings.json`](https://github.com/mawiswiss/webmcp-census/blob/main/data/learnings.json).
 
 These are findings: what most sites do. Use them as a list of things to keep and things to watch, not as rules.
 
 ### Keep doing
 
-- Clean definitions. 98% of sites with tools have no lint errors, 95% use plain schemas, and almost none reuse a tool name.
-- Small, focused tool sets. The median site has 4 tools. Sites where every call worked had about 5 tools, against 8 on sites where something failed.
-- Descriptions of a useful length. The median site writes about 190 characters per description.
-- Described parameters. Two thirds of sites describe every parameter.
-- Labels on most tools. 61% of tools carry an annotation, and 43% are labelled read-only.
-- Marked third-party text. 357 sites set `untrustedContentHint`.
-- Working calls. 87% of the calls with valid input came back without an error.
+- Clean definitions. 98% of sites with tools have no lint errors, 93% use plain schemas, and almost none reuse a tool name.
+- Small, focused tool sets. The median site has 5 tools. Sites where every call worked had about 6 tools, against 10 on sites where something failed.
+- Descriptions of a useful length. The median site writes about 150 characters per description.
+- Described parameters. 60% of sites with parameters describe every one.
+- Labels on most tools. 67% of tools carry an annotation, and 43% are labelled read-only.
+- Marked third-party text. 1,968 sites set `untrustedContentHint`.
+- Working calls. 90% of the calls with valid input came back without an error.
 
 ### Watch out for
 
-1. Tools Chrome cannot see. 933 sites showed none. About half use a polyfill that never hands over to Chrome, and 28 register on the old `navigator.modelContext`. Register at or soon after load, without a click or a login, and check the DevTools panel.
-2. Missing labels. 39% of tools carry no annotation. Only 49 sites mark a tool as `consequentialHint`, while the directory counts tools that act on 919 sites.
-3. Undescribed parameters on larger tool sets. 41% of all parameters lack a description, on 577 sites. The usual ones are ids, slugs, currencies and dates. Say the format and give an example: `"Arrival date as YYYY-MM-DD."`
-4. Errors that look like answers. 332 tools return an error message as a normal result. Throw an `Error` instead.
-5. `null` in results. 211 sites, and leaving it out would let 337 failing tools pass. The audit treats it as a failure because the Prompt API spec expects an object as a tool result. Fix it where the tool can really return `null`, for example a missing field. A guard for a value your code never sets to `null` adds nothing.
-6. Third-party text next to tools that act. 482 sites return reviews, comments or search results on a page whose other tools act. Set `untrustedContentHint: true` on the tool that returns them.
+1. Tools Chrome cannot see. 2,485 sites showed none. More than a third use a polyfill that never hands over to Chrome, and 93 register on the old `navigator.modelContext`. Register at or soon after load, without a click or a login, and check the DevTools panel.
+2. Missing labels. 33% of tools carry no annotation. Only 274 sites mark a tool as `consequentialHint`, while the directory counts tools that act on 4,390 sites.
+3. Undescribed parameters on larger tool sets. 29% of all parameters lack a description, on 2,492 sites. The usual ones are `limit`, `query`, `name`, `page` and `id`. Say the format and give an example: `"Arrival date as YYYY-MM-DD."`
+4. Errors that look like answers. 1,285 tools return an error message as a normal result. Throw an `Error` instead.
+5. `null` in results. 1,294 sites, and leaving it out would let 2,275 failing tools pass. The audit treats it as a failure because the Prompt API spec expects an object as a tool result. Fix it where the tool can really return `null`, for example a missing field. A guard for a value your code never sets to `null` adds nothing.
+6. Third-party text next to tools that act. 1,349 sites return reviews, comments or search results on a page whose other tools act. Set `untrustedContentHint: true` on the tool that returns them.
 
 Three more findings need judgement before you act on them.
 
-Input the schema calls invalid, on 673 sites. This does not fail a tool, and it only hurts when the answer is wrong for that input. A filter value the tool ignores returns unfiltered results that look filtered. A `limit` of `"10"` read as 10 harms nobody. Reject input that would give a wrong answer, with an error naming the valid values. Coerce harmless mismatches, and treat `null` as omitted, because some clients send it to mean "leave this out".
+Input the schema calls invalid, on 2,824 sites. This does not fail a tool, and it only hurts when the answer is wrong for that input. A filter value the tool ignores returns unfiltered results that look filtered. A `limit` of `"10"` read as 10 harms nobody. Reject input that would give a wrong answer, with an error naming the valid values. Coerce harmless mismatches, and treat `null` as omitted, because some clients send it to mean "leave this out".
 
 ```js
 async execute({ status, limit }) {
@@ -125,7 +125,7 @@ async execute({ status, limit }) {
 }
 ```
 
-Results over 1,500 characters, on 569 sites. This does not fail a tool either. Chrome recommends up to 1.5K characters per result, so aim for concise answers, but a cut that drops what the agent needs is worse than a long answer. On one site that followed the budget strictly, listing 134 trips took 17 calls instead of one, and a yearly summary listed countries alphabetically and dropped the one with 92 days. Put the most important data first. Page long lists with a modest default, the total and a way to the next page. Never cut alphabetically, never hide items behind "and 14 more" without a way to fetch them, and do not stack a hard maximum on top of a character budget.
+Results over 1,500 characters, on 2,656 sites. This does not fail a tool either. Chrome recommends up to 1.5K characters per result, so aim for concise answers, but a cut that drops what the agent needs is worse than a long answer. On one site that followed the budget strictly, listing 134 trips took 17 calls instead of one, and a yearly summary listed countries alphabetically and dropped the one with 92 days. Put the most important data first. Page long lists with a modest default, the total and a way to the next page. Never cut alphabetically, never hide items behind "and 14 more" without a way to fetch them, and do not stack a hard maximum on top of a character budget.
 
 ```js
 async execute({ query, offset = 0, limit = 25 }) {
@@ -135,7 +135,7 @@ async execute({ query, offset = 0, limit = 25 }) {
 }
 ```
 
-Errors on edge values. The audit also sends an empty string, the other enum values and the schema's minimum and maximum. 91 tools failed only on one of those. Declare the constraints that are true for the tool, such as `minLength: 1` when an empty query means nothing. Do not add constraints that are not true, like a `maxLength` on every string, only to steer the audit.
+Errors on edge values. The audit also sends an empty string, the other enum values and the schema's minimum and maximum. 165 tools failed only on one of those. Declare the constraints that are true for the tool, such as `minLength: 1` when an empty query means nothing. Do not add constraints that are not true, like a `maxLength` on every string, only to steer the audit.
 
 ### Quick wins
 
