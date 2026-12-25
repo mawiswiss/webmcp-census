@@ -1,6 +1,6 @@
 # WebMCP Census: method
 
-The corpus is the webmcp.com directory, read through its public API with `type=live`. The snapshot was fetched on 12 October 2026 and ships with the release as `data/directory.json`, next to the raw records. Every host in it gets one run. Exact versions and the run window are in `data/versions.json`.
+The corpus is the webmcp.com directory, read through its public API with `type=live`. The snapshot was fetched on 24 December 2026 and ships with the release as `data/directory.json`, next to the raw records. Every host in it gets one run. Exact versions and the run window are in `data/versions.json`.
 
 ## Pages and browser
 
@@ -38,7 +38,7 @@ The census stores no tool results and no full call arguments. It keeps the tool 
 
 A host audited while the census machine itself was offline is not a result. It is recorded as an error and audited again in the retry pass.
 
-A `no-tools` site whose page put its own object on `navigator.modelContext` is flagged `legacy_surface`. Chrome 156 has no `navigator.modelContext`, so tools registered there reach no agent.
+A `no-tools` site whose page put its own object on `navigator.modelContext` is flagged `legacy_surface`. Chrome 156 and 161 have no `navigator.modelContext`, so tools registered there reach no agent.
 
 ## Ora cross-reference
 
@@ -52,4 +52,6 @@ Q3 2026 ran on a laptop in Chromium 156 with engine 0.3.0. From Q4 2026 on the c
 
 ## Limits
 
-Tools registered after the settle window, or only after a click or a login, are not seen. A page whose main thread stops answering is an error, even when it registered tools. A tool that needs more than 20 s fails, even if an agent would wait longer. Bot protection shows up as `blocked`, not as a site without tools. A read-only tool with a side-effect word in its name is not called, even when it is harmless. The directory decides the corpus, so a site that is not listed is not in the census. robots.txt was first checked for the homepage only, so four disallowed pages on four sites had been visited. They are removed from the data. Hosts whose every page failed got one more try, and 31 of 101 came back. A second audit of 30 random hosts matched the first on 28. One of the two others missed the page-load limit on the second visit, the other has a tool that passes only some of the time. The first hours of the run used the timezone of the machine running it, the rest ran in UTC. The query strings that carried it are removed from the data.
+Tools registered after the settle window, or only after a click or a login, are not seen. A page whose main thread stops answering is an error, even when it registered tools. A tool that needs more than 20 s fails, even if an agent would wait longer. Bot protection shows up as `blocked`, not as a site without tools. A read-only tool with a side-effect word in its name is not called, even when it is harmless. The directory decides the corpus, so a site that is not listed is not in the census.
+
+The rest applies to the Q3 2026 run. robots.txt was first checked for the homepage only, so four disallowed pages on four sites had been visited. They are removed from the data. Hosts whose every page failed got one more try, and 31 of 101 came back. A second audit of 30 random hosts matched the first on 28. One of the two others missed the page-load limit on the second visit, the other has a tool that passes only some of the time. The first hours of the run used the timezone of the machine running it, the rest ran in UTC. The query strings that carried it are removed from the data.
