@@ -9,8 +9,12 @@ on:
         description: Audit a small sample, open no pull request and no release
         type: boolean
         default: true
+      resume:
+        description: ID of a failed run whose finished jobs are taken over
+        type: string
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -33,8 +37,16 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: npm run fetch
-      - if: inputs.trial
+      - if: ${{ !inputs.resume }}
+        run: npm run fetch
+      - if: inputs.resume
+        uses: actions/download-artifact@v8
+        with:
+          name: directory
+          path: data
+          run-id: ${{ inputs.resume }}
+          github-token: ${{ github.token }}
+      - if: ${{ inputs.trial && !inputs.resume }}
         run: node scripts/slice-directory.mjs 1/150
       - id: plan
         run: node scripts/plan-run.mjs | tee -a "$GITHUB_OUTPUT"
@@ -65,8 +77,18 @@ jobs:
           name: directory
           path: data
       - run: node scripts/slice-directory.mjs ${{ matrix.shard }}
+      - id: earlier
+        if: inputs.resume
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: raw-${{ strategy.job-index }}
+          path: data/raw
+          run-id: ${{ inputs.resume }}
+          github-token: ${{ github.token }}
       - run: npm run census
-      - run: npm run census -- --retry-errors
+      - if: steps.earlier.outcome != 'success'
+        run: npm run census -- --retry-errors
       - uses: actions/upload-artifact@v7
         with:
           name: raw-${{ strategy.job-index }}
@@ -92,6 +114,14 @@ jobs:
           name: directory
           path: data
       - run: node scripts/slice-directory.mjs ${{ matrix.shard }}
+      - if: inputs.resume
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ora-${{ strategy.job-index }}
+          path: data/ora
+          run-id: ${{ inputs.resume }}
+          github-token: ${{ github.token }}
       - run: npm run ora
       - name: Ask again for scores that did not come back
         run: npm run ora

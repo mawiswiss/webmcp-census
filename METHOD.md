@@ -46,7 +46,7 @@ Each host's cached score comes from `GET https://ora.ai/api/score/{host}`, which
 
 ## The quarterly run
 
-`.github/workflows/census.yml` runs the census on the 22nd of March, June, September and December. It splits the directory over parallel jobs, retries failed hosts once, stops if a host has no record, and opens a pull request with the data and a draft release with the raw records. A manual start audits a small sample and opens neither, unless `trial` is switched off. Opt-outs go into `data/optout.txt` before the run.
+`.github/workflows/census.yml` runs the census on the 22nd of March, June, September and December. It splits the directory over parallel jobs, retries failed hosts once, stops if a host has no record, and opens a pull request with the data and a draft release with the raw records. A manual start audits a small sample and opens neither, unless `trial` is switched off. After a failed run, a manual start with that run's ID in `resume` takes over its directory and every finished job, and audits only the rest. Opt-outs go into `data/optout.txt` before the run.
 
 Q3 2026 ran on a laptop in Chromium 156 with engine 0.3.0. From Q4 2026 on the census runs on GitHub's runners, in Chromium 161 with engine 0.8.1. Sites that turn away data centre addresses can show up as `blocked` there and not in Q3. On 36 Q3 sites audited with both versions on the same machine, 35 gave the same status and tool counts. The other one returns JSON as a string. The new versions read that string as an object, so a `null` inside it now fails the tool, and `result-string-json` did not fire on any site of that sample. In Q3, 305 of the 2,623 tools that passed returned JSON strings. Part of a lower pass rate in Q4 can come from this and not from the sites.
 
