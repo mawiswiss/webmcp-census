@@ -11,7 +11,7 @@ export function machineMarkers() {
 
 export function leaksIn(text, markers = machineMarkers()) {
   const found = markers.filter((m) => text.includes(m));
-  if (/Local \((?!\[ip\])/.test(text)) found.push("local address");
+  if (/\bLocal \((?!\[ip\])/.test(text)) found.push("local address");
   if (PRIVATE_IP.test(text)) found.push("private IP address");
   return found;
 }

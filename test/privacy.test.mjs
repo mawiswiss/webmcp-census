@@ -10,6 +10,7 @@ test("leaksIn names the machine markers and private addresses it finds", () => {
   assert.deepEqual(leaksIn("widget?timezone=America%2FDenver", markers), ["America%2FDenver"]);
   assert.deepEqual(leaksIn("connect 1.2.3.4 - Local (10.235.61.229:50078)", markers), ["local address", "private IP address"]);
   assert.deepEqual(leaksIn("connect [ip] - Local ([ip]:50078)", markers), [], "a scrubbed label is clean");
+  assert.deepEqual(leaksIn("at dispatchLocal (https://h.example/webmcp.js:53:13)", markers), [], "a site's own function name is not an address");
   assert.deepEqual(leaksIn("192.168.1.20 answered", markers), ["private IP address"]);
   assert.deepEqual(leaksIn("chromium 156.0.8078.4 at 03:32:03, 64.239.123.129 is public", markers), []);
 });
