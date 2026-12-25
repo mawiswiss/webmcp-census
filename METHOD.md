@@ -33,7 +33,7 @@ The census stores no tool results and no full call arguments. It keeps the tool 
 - `tools`: the browser saw at least one tool.
 - `no-tools`: the page loaded and registered nothing the browser could see.
 - `blocked`: no tools, and the page answered 400 or higher, or showed a challenge page.
-- `error`: every page failed to load or stopped answering, or the host ran past 420 s.
+- `error`: every page failed to load or stopped answering, the host ran past 420 s, or its browser took more than 4 GB of memory (from Q4 2026 on).
 - `skipped`: robots.txt said no.
 
 A host audited while the census machine itself was offline is not a result. It is recorded as an error and audited again in the retry pass.
